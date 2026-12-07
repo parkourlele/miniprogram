@@ -1,0 +1,85 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="header-deco"></view>
+    <view class="page-title">我的</view>
+    <view class="profile">
+      <view class="avatar">
+        <image wx:if="{{user.avatar}}" class="avatar-img" src="{{user.avatar}}" mode="aspectFill" />
+        <text wx:else>{{avatarInitial}}</text>
+      </view>
+      <view class="profile-info">
+        <view class="nickname-row" bindtap="onEditNickname">
+          <text class="nickname">{{logged ? (user.nickname || '旅行者') : '点我登录'}}</text>
+          <view wx:if="{{logged}}" class="edit-icon"></view>
+        </view>
+        <text class="profile-sub">{{logged ? '记录每一次出发' : '登录后可发布分享、点赞互动'}}</text>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat-item">
+        <text class="stat-num">{{shares.length}}</text>
+        <text class="stat-label">我的分享</text>
+      </view>
+      <view class="stat-line"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{likeTotal}}</text>
+        <text class="stat-label">收到点赞</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的分享 -->
+  <view class="body">
+    <view class="block-title">我的分享</view>
+    <block wx:if="{{logged}}">
+      <view
+        wx:for="{{shares}}"
+        wx:key="id"
+        class="my-share"
+        data-id="{{item.id}}"
+        data-spot="{{item.spot.id}}"
+        bindtap="onShareTap"
+      >
+        <view class="my-share-head">
+          <text class="my-share-spot ellipsis-1">📍 {{item.spot.name}}</text>
+          <text class="my-share-time">{{item.timeText}}</text>
+        </view>
+        <view class="my-share-content ellipsis-2">{{item.content}}</view>
+        <view class="my-share-foot">
+          <text class="my-share-like">♥ {{item.likeText}}</text>
+          <text class="my-share-del" data-id="{{item.id}}" catchtap="onDelete">删除</text>
+        </view>
+      </view>
+
+      <empty-state
+        wx:if="{{!loading && !shares.length}}"
+        title="还没分享过"
+        desc="去景点页写一条真实体验吧"
+      />
+      <loading-more wx:if="{{shares.length}}" status="{{loadStatus}}" />
+    </block>
+    <view wx:else class="login-hint">
+      <view class="btn btn-ghost btn-sm" bindtap="onLogin">立即登录</view>
+    </view>
+
+    <!-- 设置 -->
+    <view class="menu">
+      <view class="menu-item" bindtap="onClearCache">
+        <text>清除缓存</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onAbout">
+        <text>关于旅迹</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view wx:if="{{logged}}" class="menu-item" bindtap="onLogout">
+        <text class="menu-danger">退出登录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="version">旅迹 v1.0.0</view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "spot-card": "/components/spot-card/spot-card",
+    "share-item": "/components/share-item/share-item",
+    "section-header": "/components/section-header/section-header",
+    "empty-state": "/components/empty-state/empty-state",
+    "skeleton-list": "/components/skeleton-list/skeleton-list"
+  }
+}

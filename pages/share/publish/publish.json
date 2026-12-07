@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "写驴友分享",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

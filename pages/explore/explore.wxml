@@ -1,0 +1,65 @@
+<view class="explore">
+  <!-- 搜索 + 城市 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <view class="search-icon"></view>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        focus="{{focus}}"
+        confirm-type="search"
+        placeholder="搜索景点、标签"
+        placeholder-class="search-ph"
+        bindinput="onKeywordInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view wx:if="{{keyword}}" class="clear" bindtap="onClearKeyword">×</view>
+    </view>
+    <view class="city-btn" bindtap="onChooseCity">
+      <text class="ellipsis-1">{{city.name}}</text>
+      <view class="city-arrow"></view>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="filter-chip {{category === item ? 'filter-active' : ''}}"
+      data-category="{{item}}"
+      bindtap="onCategoryTap"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 排序 -->
+  <view class="sort-row">
+    <view class="sort-tabs">
+      <view class="sort-tab {{sort === 'heat' ? 'sort-active' : ''}}" data-sort="heat" bindtap="onSortTap">按热度</view>
+      <view class="sort-tab {{sort === 'new' ? 'sort-active' : ''}}" data-sort="new" bindtap="onSortTap">最新收录</view>
+    </view>
+    <text class="result-count">共 {{total}} 个去处</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list">
+    <skeleton-list wx:if="{{loading}}" count="{{4}}" mode="row" />
+    <block wx:else>
+      <spot-card
+        wx:for="{{list}}"
+        wx:key="id"
+        spot="{{item}}"
+        mode="row"
+        showCity="{{true}}"
+      />
+      <empty-state
+        wx:if="{{!list.length}}"
+        title="没有找到相关景点"
+        desc="换个关键词或城市试试"
+        actionText="重置筛选"
+        bind:action="onClearKeyword"
+      />
+      <loading-more wx:else status="{{loadStatus}}" />
+    </block>
+  </view>
+</view>

@@ -1,0 +1,184 @@
+/* ============ 布局工具类 ============ */
+.flex {
+  display: flex;
+  align-items: center;
+}
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.row-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============ 文本 ============ */
+.ellipsis-1 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ellipsis-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.text-primary {
+  color: var(--color-primary);
+}
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+.text-accent {
+  color: var(--color-accent);
+}
+.font-bold {
+  font-weight: 600;
+}
+.font-sm {
+  font-size: var(--font-sm);
+}
+.font-xs {
+  font-size: var(--font-xs);
+}
+.font-lg {
+  font-size: var(--font-lg);
+}
+
+/* ============ 容器 ============ */
+.page-wrap {
+  min-height: 100vh;
+  padding: 0 var(--space-page);
+}
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.card-flat {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+}
+.divider {
+  height: 1rpx;
+  background: var(--color-line);
+}
+
+/* ============ 标签 ============ */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 36rpx;
+  padding: 0 12rpx;
+  margin-right: 12rpx;
+  font-size: var(--font-xs);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.tag-accent {
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+.tag-gray {
+  color: var(--color-text-secondary);
+  background: #f2f4f6;
+}
+.tag-outline {
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1rpx solid var(--color-line);
+}
+
+/* ============ 按钮 ============ */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 32rpx;
+  font-size: var(--font-md);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  border: none;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+.btn::after {
+  border: none;
+}
+.btn-primary {
+  color: var(--color-text-inverse);
+  background: linear-gradient(135deg, #34a894 0%, #237a69 100%);
+  box-shadow: 0 8rpx 20rpx rgba(47, 156, 134, 0.28);
+}
+.btn-ghost {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.btn-plain {
+  color: var(--color-text-secondary);
+  background: #f2f4f6;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-sm {
+  height: 60rpx;
+  padding: 0 24rpx;
+  font-size: var(--font-sm);
+}
+.btn[disabled] {
+  opacity: 0.55;
+}
+.btn-hover {
+  opacity: 0.8;
+}
+
+/* ============ 常见组合 ============ */
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 24rpx);
+}
+.section {
+  margin-top: 40rpx;
+}
+.hairline-top {
+  border-top: 1rpx solid var(--color-line);
+}
+
+/* 骨架屏动画 */
+@keyframes lvji-shimmer {
+  0% {
+    background-position: -200rpx 0;
+  }
+  100% {
+    background-position: 200rpx 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eff1f3 25%, #f7f8f9 37%, #eff1f3 63%);
+  background-size: 400rpx 100%;
+  animation: lvji-shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}

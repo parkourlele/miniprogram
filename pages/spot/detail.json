@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "share-item": "/components/share-item/share-item",
+    "empty-state": "/components/empty-state/empty-state",
+    "skeleton-list": "/components/skeleton-list/skeleton-list",
+    "loading-more": "/components/loading-more/loading-more"
+  }
+}

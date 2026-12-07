@@ -1,0 +1,17 @@
+<view class="skeleton-wrap">
+  <block wx:for="{{list}}" wx:key="index">
+    <view wx:if="{{mode === 'row'}}" class="sk-row">
+      <view class="skeleton sk-cover"></view>
+      <view class="sk-info">
+        <view class="skeleton sk-line lg"></view>
+        <view class="skeleton sk-line sm"></view>
+        <view class="skeleton sk-line md"></view>
+      </view>
+    </view>
+    <view wx:else class="sk-grid">
+      <view class="skeleton sk-grid-cover"></view>
+      <view class="skeleton sk-line md"></view>
+      <view class="skeleton sk-line sm"></view>
+    </view>
+  </block>
+</view>

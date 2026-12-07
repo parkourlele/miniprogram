@@ -1,0 +1,28 @@
+.loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 0 48rpx;
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+}
+.dot {
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--color-primary);
+  border-top-color: transparent;
+  animation: lvji-spin 0.8s linear infinite;
+}
+@keyframes lvji-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.line {
+  width: 60rpx;
+  height: 1rpx;
+  background: var(--color-line);
+  margin: 0 16rpx;
+}

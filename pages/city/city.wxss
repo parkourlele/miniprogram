@@ -1,0 +1,115 @@
+.city-page {
+  min-height: 100vh;
+  padding: 0 32rpx 60rpx;
+  background: var(--color-bg);
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  margin: 20rpx 0;
+  padding: 0 24rpx;
+  background: #ffffff;
+  border-radius: var(--radius-full);
+}
+.search-icon {
+  position: relative;
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid #9aa3af;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.search-icon::after {
+  content: '';
+  position: absolute;
+  width: 12rpx;
+  height: 3rpx;
+  background: #9aa3af;
+  right: -10rpx;
+  bottom: -5rpx;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+}
+.search-input {
+  flex: 1;
+  font-size: 27rpx;
+}
+.search-ph {
+  color: #9aa3af;
+  font-size: 27rpx;
+}
+.clear {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 36rpx;
+  text-align: center;
+  color: #fff;
+  background: #d7dce2;
+  border-radius: 50%;
+  font-size: 26rpx;
+}
+
+.group-title {
+  padding: 24rpx 0 16rpx;
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+.hot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.hot-city {
+  width: calc((100% - 24rpx) / 3);
+  margin-bottom: 24rpx;
+  padding: 24rpx 20rpx;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+}
+.hot-city-active {
+  background: var(--color-primary-light);
+}
+.hot-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.hot-count {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+.hot-city-active .hot-name {
+  color: var(--color-primary-dark);
+}
+
+.city-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 24rpx;
+  margin-bottom: 12rpx;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+}
+.city-line-active {
+  background: var(--color-primary-light);
+}
+.city-line-name {
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+.city-line-sub {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+.city-line-active .city-line-name {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}

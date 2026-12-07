@@ -1,0 +1,22 @@
+<view class="share-list">
+  <view class="head">
+    <view class="tabs">
+      <view class="tab {{sort === 'hot' ? 'tab-active' : ''}}" data-sort="hot" bindtap="onSortTap">最热</view>
+      <view class="tab {{sort === 'new' ? 'tab-active' : ''}}" data-sort="new" bindtap="onSortTap">最新</view>
+    </view>
+    <view class="publish-btn" bindtap="onPublish">写一条</view>
+  </view>
+
+  <skeleton-list wx:if="{{loading}}" count="{{3}}" mode="row" />
+  <block wx:else>
+    <share-item wx:for="{{list}}" wx:key="id" share="{{item}}" showSpot="{{true}}" />
+    <empty-state
+      wx:if="{{!list.length}}"
+      title="还没有人分享"
+      desc="成为第一个留下足迹的人"
+      actionText="去写一条"
+      bind:action="onPublish"
+    />
+    <loading-more wx:else status="{{loadStatus}}" />
+  </block>
+</view>

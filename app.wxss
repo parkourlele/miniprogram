@@ -1,0 +1,18 @@
+@import 'styles/variables.wxss';
+@import 'styles/common.wxss';
+
+page {
+  background: var(--color-bg);
+  font-size: var(--font-base);
+  color: var(--color-text);
+}
+
+view,
+text,
+image,
+scroll-view,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}

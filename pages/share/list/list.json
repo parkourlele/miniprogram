@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "驴友分享",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "share-item": "/components/share-item/share-item",
+    "empty-state": "/components/empty-state/empty-state",
+    "loading-more": "/components/loading-more/loading-more",
+    "skeleton-list": "/components/skeleton-list/skeleton-list"
+  }
+}

@@ -1,0 +1,90 @@
+<view class="publish">
+  <!-- 关联景点 -->
+  <view class="card spot-row" bindtap="openSheet">
+    <text class="spot-label">关联景点</text>
+    <text wx:if="{{spotName}}" class="spot-value">{{spotName}}</text>
+    <text wx:else class="spot-placeholder">选择你去过的景点</text>
+    <text class="spot-arrow">›</text>
+  </view>
+
+  <!-- 正文 -->
+  <view class="card editor">
+    <textarea
+      class="editor-input"
+      value="{{content}}"
+      maxlength="{{maxLength}}"
+      placeholder="说说真实体验：怎么去、值不值得、有什么坑…"
+      placeholder-class="editor-ph"
+      bindinput="onInput"
+      auto-height
+      show-confirm-bar="{{false}}"
+    />
+    <view class="editor-footer">
+      <text class="counter">{{content.length}} / {{maxLength}}</text>
+    </view>
+  </view>
+
+  <!-- 图片 -->
+  <view class="card image-card">
+    <view class="image-title">配图（最多 9 张）</view>
+    <view class="image-grid">
+      <view wx:for="{{images}}" wx:key="*this" class="image-item">
+        <image
+          class="image"
+          src="{{item}}"
+          mode="aspectFill"
+          data-url="{{item}}"
+          bindtap="onPreviewImage"
+        />
+        <view class="image-delete" data-index="{{index}}" catchtap="onDeleteImage">×</view>
+      </view>
+      <view wx:if="{{images.length < 9}}" class="image-add" bindtap="onChooseImage">
+        <view class="add-plus">+</view>
+        <text class="add-text">添加</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip">分享内容会展示在该景点的驴友区，按热度排序</view>
+
+  <view class="submit-bar">
+    <button
+      class="btn btn-primary btn-block"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="onSubmit"
+    >发布分享</button>
+  </view>
+
+  <!-- 景点选择弹层 -->
+  <view wx:if="{{sheetVisible}}" class="mask" bindtap="closeSheet" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">选择景点</text>
+        <text class="sheet-close" bindtap="closeSheet">关闭</text>
+      </view>
+      <view class="sheet-search">
+        <input
+          class="sheet-input"
+          value="{{pickerKeyword}}"
+          placeholder="搜索景点名"
+          placeholder-class="editor-ph"
+          bindinput="onPickerInput"
+        />
+      </view>
+      <scroll-view scroll-y class="sheet-list">
+        <view
+          wx:for="{{pickerList}}"
+          wx:key="id"
+          class="sheet-item {{item.id === spotId ? 'sheet-item-active' : ''}}"
+          data-spot="{{item}}"
+          bindtap="onPickerSelect"
+        >
+          <text class="sheet-item-name ellipsis-1">{{item.name}}</text>
+          <text class="sheet-item-sub">{{item.city.name}}</text>
+        </view>
+        <view wx:if="{{!pickerLoading && !pickerList.length}}" class="sheet-empty">没有找到相关景点</view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

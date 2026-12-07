@@ -1,0 +1,64 @@
+/* 骨架动画（组件样式隔离，需本地定义） */
+@keyframes lvji-shimmer {
+  0% {
+    background-position: -200rpx 0;
+  }
+  100% {
+    background-position: 200rpx 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eff1f3 25%, #f7f8f9 37%, #eff1f3 63%);
+  background-size: 400rpx 100%;
+  animation: lvji-shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+.sk-row {
+  display: flex;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24rpx;
+}
+.sk-cover {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: var(--radius-md);
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.sk-info {
+  flex: 1;
+  padding-top: 8rpx;
+}
+.sk-line {
+  height: 28rpx;
+  margin-bottom: 16rpx;
+}
+.sk-line.lg {
+  width: 60%;
+  height: 36rpx;
+}
+.sk-line.md {
+  width: 80%;
+}
+.sk-line.sm {
+  width: 40%;
+}
+.sk-grid {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding-bottom: 20rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+.sk-grid-cover {
+  width: 100%;
+  height: 320rpx;
+  margin-bottom: 16rpx;
+  border-radius: 0;
+}
+.sk-grid .sk-line {
+  margin-left: 20rpx;
+}

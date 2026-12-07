@@ -1,0 +1,15 @@
+<!-- 占位 -->
+<view wx:if="{{fixed && placeholder}}" style="height: {{totalHeight}}px;"></view>
+
+<view
+  class="nav {{fixed ? 'nav-fixed' : ''}} {{transparent ? 'nav-transparent' : ''}}"
+  style="height: {{totalHeight}}px; color: {{color}};"
+>
+  <view style="height: {{statusBarHeight}}px;"></view>
+  <view class="nav-body" style="height: {{navBarHeight}}px;">
+    <view wx:if="{{showBack}}" class="nav-back {{transparent ? 'nav-back-transparent' : ''}}" bindtap="onBack">
+      <view class="nav-back-arrow" style="border-color: {{color}};"></view>
+    </view>
+    <view class="nav-title" style="color: {{color}};">{{title}}</view>
+  </view>
+</view>

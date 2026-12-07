@@ -1,0 +1,38 @@
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0 20rpx;
+}
+.section-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.section-bar {
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+  background: var(--color-primary);
+  margin-right: 14rpx;
+}
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.section-subtitle {
+  margin-left: 16rpx;
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+}
+.section-more {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+.section-arrow {
+  margin-left: 4rpx;
+}

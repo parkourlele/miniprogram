@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "发现景点",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "spot-card": "/components/spot-card/spot-card",
+    "empty-state": "/components/empty-state/empty-state",
+    "loading-more": "/components/loading-more/loading-more",
+    "skeleton-list": "/components/skeleton-list/skeleton-list"
+  }
+}

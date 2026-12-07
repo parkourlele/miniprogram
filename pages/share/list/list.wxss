@@ -1,0 +1,32 @@
+.share-list {
+  min-height: 100vh;
+  padding: 20rpx 32rpx 60rpx;
+  background: var(--color-bg);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20rpx;
+}
+.tabs {
+  display: flex;
+}
+.tab {
+  margin-right: 36rpx;
+  font-size: 30rpx;
+  color: var(--color-text-tertiary);
+  padding-bottom: 6rpx;
+}
+.tab-active {
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom: 4rpx solid var(--color-primary);
+}
+.publish-btn {
+  padding: 10rpx 26rpx;
+  font-size: 24rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-full);
+}

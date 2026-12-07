@@ -1,0 +1,59 @@
+<!-- 横向列表卡片 -->
+<view wx:if="{{mode === 'row'}}" class="spot-row" hover-class="spot-hover" bindtap="onTap">
+  <view class="spot-row-cover">
+    <image
+      wx:if="{{spot.cover && !coverFailed}}"
+      class="cover-img"
+      src="{{spot.cover}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onCoverError"
+    />
+    <view wx:else class="cover-fallback">
+      <text>{{initial}}</text>
+    </view>
+    <view wx:if="{{spot.level}}" class="level-badge">{{spot.level}}</view>
+  </view>
+
+  <view class="spot-row-info">
+    <view class="spot-name ellipsis-1">{{spot.name}}</view>
+    <view class="spot-meta">
+      <text wx:if="{{showCity && cityName}}" class="meta-item">{{cityName}}</text>
+      <text wx:if="{{spot.distanceText}}" class="meta-item">{{spot.distanceText}}</text>
+      <text class="meta-item meta-heat">热度 {{heatText}}</text>
+    </view>
+    <view class="spot-tags">
+      <text wx:for="{{spot.tags}}" wx:key="*this" wx:if="{{index < 3}}" class="tag">{{item}}</text>
+    </view>
+    <view class="spot-intro ellipsis-1">{{spot.intro}}</view>
+  </view>
+</view>
+
+<!-- 两列网格卡片 -->
+<view wx:if="{{mode === 'grid'}}" class="spot-grid" hover-class="spot-hover" bindtap="onTap">
+  <view class="spot-grid-cover">
+    <image
+      wx:if="{{spot.cover && !coverFailed}}"
+      class="cover-img"
+      src="{{spot.cover}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onCoverError"
+    />
+    <view wx:else class="cover-fallback">
+      <text>{{initial}}</text>
+    </view>
+    <view class="grid-heat">🔥 {{heatText}}</view>
+    <view wx:if="{{spot.level}}" class="grid-level">{{spot.level}}</view>
+  </view>
+  <view class="spot-grid-body">
+    <view class="spot-name ellipsis-1">{{spot.name}}</view>
+    <view class="spot-grid-meta">
+      <text wx:if="{{showCity && cityName}}">{{cityName}}</text>
+      <text wx:if="{{spot.distanceText}}">{{spot.distanceText}}</text>
+      <text>{{spot.ticket || '门票见详情'}}</text>
+    </view>
+  </view>
+</view>
+
+

@@ -1,0 +1,227 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: 40rpx;
+}
+
+/* ---------- 封面 ---------- */
+.hero {
+  position: relative;
+  height: 620rpx;
+  background: #dfe7e5;
+}
+.hero-swiper {
+  width: 100%;
+  height: 100%;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 220rpx;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+.hero-indicator {
+  position: absolute;
+  right: 28rpx;
+  bottom: 90rpx;
+  padding: 6rpx 16rpx;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 22rpx;
+  border-radius: var(--radius-full);
+}
+
+/* ---------- 主卡片 ---------- */
+.main-card {
+  position: relative;
+  margin: -64rpx 24rpx 0;
+  padding: 32rpx 28rpx 24rpx;
+  border-radius: var(--radius-xl);
+}
+.title-row {
+  display: flex;
+  align-items: center;
+}
+.spot-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  max-width: 80%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.level {
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  font-size: 22rpx;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+  border-radius: var(--radius-sm);
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+.meta {
+  margin-right: 22rpx;
+}
+.meta-strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+.address-row {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--color-line);
+}
+.addr-icon {
+  width: 22rpx;
+  height: 22rpx;
+  border: 3rpx solid var(--color-primary);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.addr-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+.addr-go {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ---------- 实用信息 ---------- */
+.info-card {
+  margin: 24rpx 24rpx 0;
+  padding: 8rpx 28rpx;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+}
+.info-label {
+  width: 150rpx;
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+.info-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+/* ---------- 简介 ---------- */
+.intro-card {
+  margin: 24rpx 24rpx 0;
+  padding: 28rpx;
+}
+.intro-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+.intro-text {
+  font-size: 27rpx;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 驴友分享 ---------- */
+.share-block {
+  margin: 32rpx 24rpx 0;
+}
+.share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rpx 20rpx;
+}
+.share-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+.share-tabs {
+  display: flex;
+  padding: 4rpx;
+  background: #ffffff;
+  border-radius: var(--radius-full);
+}
+.share-tab {
+  padding: 8rpx 24rpx;
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  border-radius: var(--radius-full);
+}
+.share-tab-active {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* ---------- 底部栏 ---------- */
+.bar-placeholder {
+  height: 140rpx;
+}
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  padding: 16rpx 24rpx calc(env(safe-area-inset-bottom) + 16rpx);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -4rpx 20rpx rgba(26, 29, 31, 0.06);
+  z-index: 20;
+}
+.bar-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  font-size: 30rpx;
+  font-weight: 500;
+}
+.bar-btn-ghost {
+  margin-right: 20rpx;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.bar-btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #34a894 0%, #237a69 100%);
+  box-shadow: 0 8rpx 20rpx rgba(47, 156, 134, 0.28);
+}
+
+/* 没有 spot 时占位 */
+.loading-wrap {
+  padding: 120rpx 24rpx 0;
+}

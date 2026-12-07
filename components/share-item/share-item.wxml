@@ -1,0 +1,36 @@
+<view class="share-item">
+  <view class="share-head">
+    <view class="avatar">
+      <image wx:if="{{share.user.avatar}}" class="avatar-img" src="{{share.user.avatar}}" mode="aspectFill" />
+      <text wx:else>{{avatarInitial}}</text>
+    </view>
+    <view class="share-head-info">
+      <view class="nickname">{{share.user.nickname || '旅行者'}}</view>
+      <view class="share-time">{{timeText}}</view>
+    </view>
+    <view class="like {{liked ? 'like-active' : ''}}" catchtap="onLike">
+      <text class="like-heart">{{liked ? '♥' : '♡'}}</text>
+      <text class="like-num">{{likeText}}</text>
+    </view>
+  </view>
+
+  <view class="share-content">{{share.content}}</view>
+
+  <view wx:if="{{share.images.length}}" class="share-images">
+    <image
+      wx:for="{{share.images}}"
+      wx:key="*this"
+      class="share-image {{share.images.length === 1 ? 'single' : ''}}"
+      src="{{item}}"
+      mode="aspectFill"
+      data-url="{{item}}"
+      bindtap="onPreview"
+    />
+  </view>
+
+  <view wx:if="{{showSpot && share.spot}}" class="share-spot" catchtap="onSpotTap">
+    <text class="share-spot-icon">📍</text>
+    <text class="ellipsis-1">{{share.spot.name}}</text>
+    <text class="share-spot-arrow">›</text>
+  </view>
+</view>

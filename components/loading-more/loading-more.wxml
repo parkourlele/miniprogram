@@ -1,0 +1,11 @@
+<view wx:if="{{status !== 'hidden'}}" class="loading-more">
+  <block wx:if="{{status === 'loading'}}">
+    <view class="dot"></view>
+    <text>{{loadingText}}</text>
+  </block>
+  <block wx:else>
+    <view class="line"></view>
+    <text>{{noMoreText}}</text>
+    <view class="line"></view>
+  </block>
+</view>

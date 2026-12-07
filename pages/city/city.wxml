@@ -1,0 +1,56 @@
+<view class="city-page">
+  <view class="search-box">
+    <view class="search-icon"></view>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索城市名或拼音"
+      placeholder-class="search-ph"
+      bindinput="onKeywordInput"
+    />
+    <view wx:if="{{keyword}}" class="clear" bindtap="onClear">×</view>
+  </view>
+
+  <!-- 热门城市 -->
+  <block wx:if="{{!keyword && hot.length}}">
+    <view class="group-title">热门城市</view>
+    <view class="hot-grid">
+      <view
+        class="hot-city {{current.id === 0 ? 'hot-city-active' : ''}}"
+        data-city="{{national}}"
+        bindtap="onSelect"
+      >
+        <text class="hot-name">全国</text>
+        <text class="hot-count">不限城市</text>
+      </view>
+      <view
+        wx:for="{{hot}}"
+        wx:key="id"
+        class="hot-city {{item.id === current.id ? 'hot-city-active' : ''}}"
+        data-city="{{item}}"
+        bindtap="onSelect"
+      >
+        <text class="hot-name">{{item.name}}</text>
+        <text class="hot-count">{{item.spotCount || 0}} 个景点</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 全部城市 -->
+  <view wx:for="{{groups}}" wx:key="letter" class="letter-group">
+    <view class="group-title">{{item.letter}}</view>
+    <view
+      wx:for="{{item.cities}}"
+      wx:for-item="city"
+      wx:key="id"
+      class="city-line {{city.id === current.id ? 'city-line-active' : ''}}"
+      data-city="{{city}}"
+      bindtap="onSelect"
+    >
+      <text class="city-line-name">{{city.name}}</text>
+      <text class="city-line-sub">{{city.province}} · {{city.spotCount || 0}} 个景点</text>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!loading && !groups.length}}" title="没找到这个城市" desc="试试拼音，比如 hangzhou" />
+</view>

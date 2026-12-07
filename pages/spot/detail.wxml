@@ -1,0 +1,108 @@
+<view class="page">
+  <nav-bar transparent="{{true}}" placeholder="{{false}}" color="#ffffff" />
+
+  <block wx:if="{{spot}}">
+    <!-- 封面 -->
+    <view class="hero">
+      <swiper
+        class="hero-swiper"
+        circular="{{images.length > 1}}"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{images}}" wx:key="*this">
+          <image class="hero-img" src="{{item}}" mode="aspectFill" bindtap="onPreview" />
+        </swiper-item>
+      </swiper>
+      <view class="hero-mask"></view>
+      <view wx:if="{{images.length > 1}}" class="hero-indicator">{{current + 1}} / {{images.length}}</view>
+    </view>
+
+    <!-- 主信息卡 -->
+    <view class="card main-card">
+      <view class="title-row">
+        <text class="spot-title">{{spot.name}}</text>
+        <text wx:if="{{spot.level}}" class="level"> {{spot.level}} </text>
+      </view>
+
+      <view class="meta-row">
+        <text class="meta">{{spot.city.name}}{{spot.category ? ' · ' + spot.category : ''}}</text>
+        <text wx:if="{{spot.distanceText}}" class="meta meta-strong">{{spot.distanceText}}</text>
+        <text class="meta">热度 {{spot.heat}}</text>
+      </view>
+
+      <view class="tag-row">
+        <text wx:for="{{spot.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+
+      <view class="address-row" bindtap="onNavigate">
+        <view class="addr-icon"></view>
+        <text class="addr-text ellipsis-1">{{spot.address}}</text>
+        <text class="addr-go">导航 ›</text>
+      </view>
+    </view>
+
+    <!-- 实用信息 -->
+    <view class="card info-card">
+      <view class="info-item">
+        <text class="info-label">门票</text>
+        <text class="info-value">{{spot.ticket || '以景区公告为准'}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-item">
+        <text class="info-label">开放时间</text>
+        <text class="info-value">{{spot.openTime || '全天开放'}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-item">
+        <text class="info-label">浏览</text>
+        <text class="info-value">{{spot.viewCount}} 次 · {{spot.shareCount}} 条驴友分享</text>
+      </view>
+    </view>
+
+    <!-- 简介 -->
+    <view class="card intro-card">
+      <view class="intro-title">关于这里</view>
+      <view class="intro-text">{{spot.intro}}</view>
+    </view>
+
+    <!-- 驴友分享 -->
+    <view class="share-block">
+      <view class="share-head">
+        <view class="share-title">驴友说</view>
+        <view class="share-tabs">
+          <view class="share-tab {{shareSort === 'hot' ? 'share-tab-active' : ''}}" data-sort="hot" bindtap="onShareTab">最热</view>
+          <view class="share-tab {{shareSort === 'new' ? 'share-tab-active' : ''}}" data-sort="new" bindtap="onShareTab">最新</view>
+        </view>
+      </view>
+
+      <skeleton-list wx:if="{{shareLoading && !shares.length}}" count="{{2}}" mode="row" />
+      <block wx:else>
+        <share-item wx:for="{{shares}}" wx:key="id" share="{{item}}" />
+        <empty-state
+          wx:if="{{!shares.length}}"
+          title="还没有驴友分享"
+          desc="来做第一个分享体验的人"
+          actionText="写一条分享"
+          bind:action="onPublish"
+        />
+        <loading-more wx:else status="{{shareStatus}}" />
+      </block>
+    </view>
+
+    <view class="bar-placeholder"></view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <view class="bar-btn bar-btn-ghost" bindtap="onNavigate">
+        <text>导航过去</text>
+      </view>
+      <view class="bar-btn bar-btn-primary" bindtap="onPublish">
+        <text>写驴友分享</text>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="loading-wrap">
+    <skeleton-list wx:if="{{loading}}" count="{{2}}" mode="row" />
+  </view>
+</view>

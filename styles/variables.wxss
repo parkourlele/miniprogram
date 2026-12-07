@@ -1,0 +1,55 @@
+/* 全局设计变量 —— 统一风格入口，改这里即可全站换肤 */
+page {
+  /* 主色：青旅绿 */
+  --color-primary: #2f9c86;
+  --color-primary-dark: #237a69;
+  --color-primary-light: #e8f5f1;
+  /* 辅助：落日橙，用于热度、强调标签 */
+  --color-accent: #ff8a3d;
+  --color-accent-light: #fff2e8;
+
+  /* 文本 */
+  --color-text: #1a1d1f;
+  --color-text-secondary: #5e6673;
+  --color-text-tertiary: #98a2b3;
+  --color-text-inverse: #ffffff;
+
+  /* 背景与分隔 */
+  --color-bg: #f5f7f8;
+  --color-card: #ffffff;
+  --color-line: #edeff2;
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+  --radius-full: 999rpx;
+
+  /* 阴影 */
+  --shadow-card: 0 8rpx 24rpx rgba(26, 29, 31, 0.06);
+  --shadow-float: 0 12rpx 32rpx rgba(26, 29, 31, 0.12);
+
+  /* 字号 */
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-base: 28rpx;
+  --font-md: 30rpx;
+  --font-lg: 34rpx;
+  --font-xl: 40rpx;
+  --font-2xl: 48rpx;
+
+  /* 间距 */
+  --gap-xs: 8rpx;
+  --gap-sm: 16rpx;
+  --gap-md: 24rpx;
+  --gap-lg: 32rpx;
+  --space-page: 32rpx;
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: var(--font-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

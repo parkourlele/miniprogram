@@ -1,0 +1,133 @@
+.explore {
+  min-height: 100vh;
+  padding: 0 32rpx;
+  background: var(--color-bg);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0 12rpx;
+}
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #ffffff;
+  border-radius: var(--radius-full);
+}
+.search-icon {
+  position: relative;
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid #9aa3af;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.search-icon::after {
+  content: '';
+  position: absolute;
+  width: 12rpx;
+  height: 3rpx;
+  background: #9aa3af;
+  right: -10rpx;
+  bottom: -5rpx;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  color: var(--color-text);
+}
+.search-ph {
+  color: #9aa3af;
+  font-size: 27rpx;
+}
+.clear {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 36rpx;
+  text-align: center;
+  color: #ffffff;
+  background: #d7dce2;
+  border-radius: 50%;
+  font-size: 26rpx;
+}
+.city-btn {
+  display: flex;
+  align-items: center;
+  max-width: 190rpx;
+  height: 72rpx;
+  padding: 0 20rpx;
+  margin-left: 16rpx;
+  background: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+.city-btn text {
+  max-width: 120rpx;
+}
+.city-arrow {
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: 8rpx;
+  border-right: 3rpx solid var(--color-text-tertiary);
+  border-bottom: 3rpx solid var(--color-text-tertiary);
+  transform: rotate(45deg);
+}
+
+.filter-scroll {
+  white-space: nowrap;
+  padding: 8rpx 0 4rpx;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 56rpx;
+  padding: 0 24rpx;
+  margin-right: 14rpx;
+  font-size: 25rpx;
+  color: var(--color-text-secondary);
+  background: #ffffff;
+  border-radius: var(--radius-full);
+}
+.filter-active {
+  color: #ffffff;
+  background: var(--color-primary);
+  font-weight: 500;
+}
+
+.sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0 16rpx;
+}
+.sort-tabs {
+  display: flex;
+}
+.sort-tab {
+  margin-right: 32rpx;
+  font-size: 27rpx;
+  color: var(--color-text-tertiary);
+  padding-bottom: 6rpx;
+}
+.sort-active {
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom: 4rpx solid var(--color-primary);
+}
+.result-count {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+
+.list {
+  padding-bottom: 40rpx;
+}
